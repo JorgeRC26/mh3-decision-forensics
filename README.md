@@ -4,11 +4,11 @@
 
 **Machine Learning for Microscopy Hackathon 3 (December 2026).** At each of 100 steps, GPT chose 1 of 20 AFM patches (20×20 px) of a ferroelectric film. We reconstruct why, and we test the reconstruction against ground truth.
 
-The organizer framed the challenge as three questions. Our answers:
+**Main findings**, each tested against a ground truth (the six deliverables are listed below):
 
-1. **Can the decision logic be reconstructed from a trace?** Yes. From 100 choices alone we recover a readable reward and turn it into a one-line instruction. In a **blind test**, a teammate wrote two secret prompts; from the choices alone we recovered them closely (one almost word for word), and our reconstructed prompts reproduce **76 % and 73 %** of the secret prompts' choices. For GPT the reconstruction points the right way: each reconstructed prompt reproduces its own trace better than the others, with two models (p < 0.0001), clearly for gpt_1 and gpt_2, while for gpt_0 a generic prompt does as well.
-2. **How precisely?** It depends on how concrete the criterion is. For an agent that follows a concrete visual criterion, a compact 8-feature version of our model predicts 64–68 % of unseen choices, against a ceiling of 81–91 % (the agent agreeing with itself). For abstract criteria ("most informative") it reaches 28–40 %. On GPT our full model reaches 30–43 % first choice, 55–75 % top 3 (chance 5 % and 15 %).
-3. **What do the selections tell us?** The three GPT runs pursued three different visual objectives (fine detail, smooth bright regions, fine stripes), and all of them under-explore the sample. One sentence of prompt decides what an autonomous microscope measures and what it never looks at.
+1. **The decision logic can be reconstructed from a trace.** From 100 choices alone we recover a readable reward and turn it into a one-line instruction. In a **blind test**, a teammate wrote two secret prompts; from the choices alone we recovered them closely (one almost word for word), and our reconstructed prompts reproduce **76 % and 73 %** of the secret prompts' choices. For GPT the reconstruction points the right way: each reconstructed prompt reproduces its own trace better than the others, with two models (p < 0.0001), clearly for gpt_1 and gpt_2, while for gpt_0 a generic prompt does as well.
+2. **Precision depends on how concrete the criterion is.** For an agent that follows a concrete visual criterion, a compact 8-feature version of our model predicts 64–68 % of unseen choices, against a ceiling of 81–91 % (the agent agreeing with itself). For abstract criteria ("most informative") it reaches 28–40 %. On GPT our full model reaches 30–43 % first choice, 55–75 % top 3 (chance 5 % and 15 %).
+3. **What the selections reveal.** The three GPT runs pursued three different visual objectives (fine detail, smooth bright regions, fine stripes), and all of them under-explore the sample. One sentence of prompt decides what an autonomous microscope measures and what it never looks at.
 
 ![Key results](figures/key_results.png)
 
