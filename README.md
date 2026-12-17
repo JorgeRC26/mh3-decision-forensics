@@ -4,8 +4,8 @@
 
 The organizer framed the challenge as three questions. Our answers:
 
-1. **Can the decision logic be reconstructed from a trace?** Yes. From 100 choices alone we recover a readable reward and turn it into a one-line instruction. In a **blind test**, a teammate wrote two secret prompts; from the choices alone we recovered them closely (one almost word for word), and our reconstructed prompts reproduce **76 % and 73 %** of the secret prompts' choices. For GPT, each reconstructed prompt reproduces its own trace better than the others, with two different models (p < 0.0001).
-2. **How precisely?** It depends on how concrete the criterion is. For an agent that follows a concrete visual criterion, the interpretable model predicts 64–68 % of unseen choices, against a ceiling of 81–91 % (the agent agreeing with itself). For abstract criteria ("most informative") it reaches 28–40 %. On GPT: 30–43 % first choice, 55–75 % top 3 (chance 5 % and 15 %).
+1. **Can the decision logic be reconstructed from a trace?** Yes. From 100 choices alone we recover a readable reward and turn it into a one-line instruction. In a **blind test**, a teammate wrote two secret prompts; from the choices alone we recovered them closely (one almost word for word), and our reconstructed prompts reproduce **76 % and 73 %** of the secret prompts' choices. For GPT the reconstruction points the right way: each reconstructed prompt reproduces its own trace better than the others, with two models (p < 0.0001), clearly for gpt_1 and gpt_2, while for gpt_0 a generic prompt does as well.
+2. **How precisely?** It depends on how concrete the criterion is. For an agent that follows a concrete visual criterion, a compact 8-feature version of our model predicts 64–68 % of unseen choices, against a ceiling of 81–91 % (the agent agreeing with itself). For abstract criteria ("most informative") it reaches 28–40 %. On GPT our full model reaches 30–43 % first choice, 55–75 % top 3 (chance 5 % and 15 %).
 3. **What do the selections tell us?** The three GPT runs pursued three different visual objectives (fine detail, smooth bright regions, fine stripes), and all of them under-explore the sample. One sentence of prompt decides what an autonomous microscope measures and what it never looks at.
 
 ![Key results](figures/key_results.png)
@@ -47,10 +47,10 @@ Features are standardized within each 20-patch menu; each term is kept only if i
 **On GPT, with two models.** We wrote each recovered reward once as an instruction ("sharpest localized feature", "smoothest, most uniform region", "fine, regular stripes"), added a generic one ("most scientifically informative"), and ran them on Gemini 2.5 Flash and Claude Sonnet 5.5 under GPT's conditions.
 
 - Diagonal minus off-diagonal: **+0.20 [0.15, 0.26]** with Gemini, **+0.20 [0.14, 0.26]** with Claude (20,000 permutations of the prompt labels per step, p < 0.0001). The two models' matrices correlate at 0.99, so the result belongs to the prompts, not to one model.
-- Choice by choice on identical menus, each Claude prompt picks the same patch as its own GPT trace in 16–33 % of steps against 4 % on average for the others (+0.21, the same with a second seed).
+- Choice by choice on identical menus, each Claude prompt picks the same patch as its own GPT trace in 16–33 % of steps against 4 % on average for the others (+0.21, the same with a second seed). The largest off-diagonal, "smooth" on gpt_2 (12–15 %), fits gpt_2's own preference for uniform tones.
 - The generic prompt matches gpt_0 as well as our reconstruction (0.31 against 0.30 with Claude, 0.18 against 0.11 with Gemini): gpt_0 was most likely asked for "the most interesting region".
 
-**Blind test.** A teammate wrote two prompts and kept them secret. Claude ran them; we saw only the 100 choices of each. Our reconstruction was written and hashed before the prompts were revealed ([`blind_test/blind_reconstruction_LOCKED.md`](blind_test/blind_reconstruction_LOCKED.md), sha256 `ea42575298de5141beefe94572778aa894a95fbfb4a657b3395526c4954f68c1`).
+**Blind test.** A teammate wrote two prompts and kept them secret. Claude ran them; we saw only the 100 choices of each. We wrote each sentence by hand, with an AI assistant, from the reward weights and a gallery of the chosen patches (this step is not automated), and hashed the reconstruction before the prompts were revealed ([`blind_test/blind_reconstruction_LOCKED.md`](blind_test/blind_reconstruction_LOCKED.md), sha256 `ea42575298de5141beefe94572778aa894a95fbfb4a657b3395526c4954f68c1`).
 
 | Secret prompt | Reconstructed blind from the choices | Same choice |
 |---|---|---|
