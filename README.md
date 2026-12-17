@@ -1,6 +1,6 @@
 # MH3 · Challenge 1.3 · Decision-Making Forensics
 
-**Team:** Jorge Reig Calatayud, Miguel Beza Sánchez, José Francisco Cánovas Cerezo, Luis Álvarez Mira, Carmen Vidal Amorós, Jesús Ortiz Perona (students, Universidad de Alicante, Spain).
+**Team:** Jorge Reig Calatayud, Miguel Beza Sánchez, José Francisco Cánovas Cerezo, Luis Álvarez Mira, Carmen Vidal Amorós, Jesús Ortiz Perona (Universidad de Alicante, Spain).
 
 **Machine Learning for Microscopy Hackathon 3 (December 2026).** At each of 100 steps, GPT chose 1 of 20 AFM patches (20×20 px) of a ferroelectric film. We reconstruct why, and we test the reconstruction against ground truth.
 
