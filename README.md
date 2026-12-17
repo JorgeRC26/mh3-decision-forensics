@@ -59,13 +59,13 @@ Features are standardized within each 20-patch menu; each term is kept only if i
 | "…the strongest contrast between bright and dark regions separated by a sharp boundary." | "…the strongest contrast, where a bright domain meets a large dark domain across a sharp boundary." | 0.76 [0.68, 0.84] |
 | "…a sharp, curved or intersecting boundary between contrasting regions, while avoiding straight parallel stripes." | "…a thin, dark, curved domain wall, preferably bending, closing into a loop or meeting another wall." | 0.73 [0.64, 0.81] |
 
-Swapping the reconstructions drops agreement to 0.12–0.14 (p < 0.0001); the generic prompt reaches 0.16 and 0.48. The one miss was "avoid straight parallel stripes": the reward showed it (fine texture −1.02), but we left it out of the sentence. Limits: two prompts, written by someone who knew the project, on Claude rather than GPT.
+Against the ceiling of Claude repeating one prompt (0.81–0.91, mean 0.87), the reconstructions reach about 85 % of the achievable agreement. Swapping them drops agreement to 0.12–0.14 (p < 0.0001); the generic prompt reaches 0.16 and 0.48. The one miss was "avoid straight parallel stripes": the reward showed it (fine texture −1.02), but we left it out of the sentence. Limits: two prompts, written by someone who knew the project; Claude both ran them and helped write the reconstruction, and GPT was not tested.
 
 **Precision ceiling.** Claude, run twice with the same prompt and menus, repeats its choice in 81–91 % of steps (temperature 1). Fitting the forensic model on one run and predicting the other gives 64–68 % for concrete prompts (smooth, stripes) and 28–40 % for abstract ones (sharpest feature, most informative). Our 30–43 % on GPT resembles the abstract case; we cannot tell whether GPT's prompts were abstract or GPT is noisier without repeating its runs.
 
 ## Beyond the brief
 
-- **Validation on known objectives:** the method recovers the true objective of 6 of the 7 simulated agents (52–94 % of unseen choices); sim_3 is a documented negative control. A CNN on raw pixels does not beat the interpretable model.
+- **Validation on known objectives:** the method recovers the true objective of 6 of the 7 simulated agents (52–94 % of unseen choices); sim_3 is not recovered. A CNN on raw pixels does not beat the interpretable model.
 - **Different objectives, detected blind:** gpt_0 and gpt_1 saw identical menus yet chose the same patch in 1 % of steps; a model trained on one trace predicts another at chance (2–4 %). The organizer later confirmed: same model, different prompts.
 - **Exploration:** GPT covers 23–35 % of the image against 44 % for random choice. Claude, with no coordinates or memory, revisits as often as GPT, so this comes from clustered preferred regions, not from memory.
 - **Literature search with Valency:** a second feature set taken only from the literature (AFM roughness, Haralick texture, saliency, frequency bands), fixed in advance, predicts GPT as well as ours; domain-wall features and the order-bias hypothesis also came from it.
