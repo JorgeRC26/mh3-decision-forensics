@@ -14,6 +14,7 @@
 
 *a–b: prompts written from each GPT trace's recovered reward (plus a generic one), run under GPT's conditions (20 patches at once, no coordinates, no history) on Gemini 2.5 Flash and on Claude Sonnet 5.5 (two seeds). Cell: fraction of GPT's choices ranked first by the model learned from that run (chance 0.05); boxes mark the intended pairs. c: blind test on Claude; grey band: Claude repeating one prompt (0.81–0.91).*
 
+- **Video (2.5 min):** https://youtu.be/S4ev0AvSvoM
 - **Summary (2 pages):** [`MH3_challenge_1.3_summary.pdf`](MH3_challenge_1.3_summary.pdf)
 - **Main analysis (deliverables 1–5):** [`notebooks/mh3_1.3_main.ipynb`](notebooks/mh3_1.3_main.ipynb)
 - **Commercial models as agents (Gemini, Claude):** [`notebooks/mh3_1.3_api_agent.ipynb`](notebooks/mh3_1.3_api_agent.ipynb)
