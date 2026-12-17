@@ -90,11 +90,14 @@ MH3_challenge_1.3_summary.pdf     2-page summary
 notebooks/
   mh3_1.3_main.ipynb               full analysis (deliverables 1–5)
   mh3_1.3_api_agent.ipynb          Gemini and Claude as agents, prompt reconstruction
+  executed/                        the agent notebook as run on Kaggle, with outputs (see note below)
 scripts/reconstruction_tests.py    all numbers of "Testing the reconstruction"
 gemini_runs/                       Gemini 2.5 Flash runs, one JSON per run
 claude_runs/                       Claude Sonnet 5.5 runs (two seeds per prompt)
 blind_test/                        secret-prompt runs, blind reconstruction (locked) and its runs
 figures/                           figures used in the summary
 ```
+
+**Executed agent notebooks** (`notebooks/executed/`), kept as run, for their outputs: `mh3_1.3_api_agent_gemini_ES.ipynb` is the Gemini session (an earlier Spanish version of the notebook; its runs are in `gemini_runs/`; `cientifico_g_1` stopped at step 91 on the free-tier quota and is left out). `mh3_1.3_api_agent_claude_seed1.ipynb` is Claude's second seed; its final matrix in 4.8 reads `NaN` because that cell looks for seed-0 runs, which were in another session. The seed-0 runs and every number in the summary are recomputed by `scripts/reconstruction_tests.py`.
 
 Run files: `api_<model>_<prompt>_<seed>.json` holds the 100 chosen candidates (`choice`, 0–19). Prompt keys keep their original names: `cientifico` = "most scientifically informative", `brillo` = "brightest" (positive control), `recon0/1/2` = reconstructed prompts, `blind1/2` = secret prompts, `rt1/2` = their blind reconstructions. Suffix `_g` = GPT conditions on gpt_0/gpt_1's menus, `_g2` = on gpt_2's menus.
