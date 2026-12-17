@@ -110,3 +110,10 @@ obs = (S[:, 0] - S[:, 1]).mean(); null = []
 for _ in range(20000):
     f = rng.random((2, 100)) < 0.5; null.append((np.where(f, S[:, 1], S[:, 0]) - np.where(f, S[:, 0], S[:, 1])).mean())
 print(f'  own minus swapped reconstruction: {obs:+.3f}, p = {(1 + (np.array(null) >= obs).sum()) / 20001:.5f}')
+
+print('\n5. Blind test on new menus (gpt_2\'s menus, never used to write the reconstruction)')
+N = {k: load(ROOT / f'blind_test/api_claude-sonnet-5-5_{k}_g2_0.json') for k in ('blind1', 'blind2', 'rt1', 'rt2')}
+for r, b in (('rt1', 'blind1'), ('rt2', 'blind2'), ('rt2', 'blind1'), ('rt1', 'blind2')):
+    print(f'  {r} vs {b}: {ci(N[r] == N[b])}')
+for b in ('blind1', 'blind2'):
+    print(f'  generic prompt vs {b}: {np.mean(CL["cientifico_g2_0"] == N[b]):.2f}')
